@@ -6,8 +6,53 @@
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/rgb.h>
 
 / {
+    macros {
+        layer_1: layer_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_COLOR_HSB(37,100,50) &tog 1>;
+            label = "LAYER_1";
+        };
+
+        layer_2: layer_2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_COLOR_HSB(59,100,50) &to 2>;
+            label = "LAYER_2";
+        };
+
+        layer_3: layer_3 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_COLOR_HSB(123,100,50) &tog 3>;
+            label = "LAYER_3";
+        };
+
+        layer_4: layer_4 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_COLOR_HSB(237,100,51) &tog 4>;
+            label = "LAYER_4";
+        };
+
+        base_layer: base_layer {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_COLOR_HSB(0,64,34) &tog 0>;
+            label = "BASE_LAYER";
+        };
+
+        triple_quote: triple_quote {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp DOUBLE_QUOTES>;
+            label = "TRIPLE_QUOTE";
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -19,10 +64,10 @@
             //                    | GUI | LWR | SPC |   | ENT | RSE  | ALT |
 
             bindings = <
-&kp ESCAPE  &kp Q  &kp W  &kp E     &kp R  &kp T        &kp Y    &kp U          &kp I      &kp O    &kp P     &kp BSPC
-&kp TAB     &kp A  &kp S  &kp D     &kp F  &kp G        &kp H    &kp J          &kp K      &kp L    &kp SEMI  &kp SQT
-&kp LSHFT   &kp Z  &kp X  &kp C     &kp V  &kp B        &kp N    &kp M          &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-                          &kp LALT  &mo 2  &kp SPACE    &kp RET  &kp BACKSPACE  &kp RCMD
+&kp ESCAPE  &kp Q  &kp W  &kp E     &kp R     &kp T        &kp Y    &kp U          &kp I      &kp O    &kp P     &kp BSPC
+&kp TAB     &kp A  &kp S  &kp D     &kp F     &kp G        &kp H    &kp J          &kp K      &kp L    &kp SEMI  &kp SQT
+&kp LSHFT   &kp Z  &kp X  &kp C     &kp V     &kp B        &kp N    &kp M          &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
+                          &kp LALT  &layer_1  &kp SPACE    &kp RET  &kp BACKSPACE  &kp RCMD
             >;
         };
 
@@ -34,14 +79,14 @@
             //                    | GUI |     | SPC |   | ENT |     | ALT |
 
             bindings = <
-&kp F1     &kp F2        &kp F3        &kp F4        &kp F5        &kp F6       &kp F7        &kp F8         &kp F9    &kp F10  &kp F11  &kp F12
-&kp GRAVE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5       &kp NUMBER_6  &kp N7         &kp N8    &kp N9   &kp N0   &kp MINUS
-&kp LSHFT  &tog 1        &tog 1        &tog 1        &tog 1        &kp COMMA    &kp PERIOD    &tog 0         &tog 0    &tog 0   &tog 0   &kp RSHFT
-                                       &kp LALT      &tog 2        &kp SPACE    &kp RET       &kp BACKSPACE  &kp RGUI
+&kp F1     &kp F2        &kp F3        &kp F4        &kp F5        &kp F6       &kp F7        &kp F8         &kp F9       &kp F10      &kp F11      &kp F12
+&kp GRAVE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5       &kp NUMBER_6  &kp N7         &kp N8       &kp N9       &kp N0       &kp MINUS
+&kp LSHFT  &base_layer   &base_layer   &base_layer   &base_layer   &kp COMMA    &kp PERIOD    &base_layer    &base_layer  &base_layer  &base_layer  &kp RSHFT
+                                       &kp LALT      &layer_2      &kp SPACE    &kp RET       &kp BACKSPACE  &kp RGUI
             >;
         };
 
-        raise_layer {
+        symbol_layer {
             // -----------------------------------------------------------------------------------------
             // |  TAB |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  | BKSP |
             // | CTRL |     |     |     |     |     |   |  -  |  =  |  [  |  ]  |  \  |  `   |
@@ -49,10 +94,28 @@
             //                    | GUI |     | SPC |   | ENT |     | ALT |
 
             bindings = <
-&kp TAB    &kp EXCL  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT    &kp CARET  &kp AMPS   &kp KP_MULTIPLY  &kp LPAR  &kp RPAR  &kp BSPC
-&kp LCTRL  &trans    &trans  &trans    &trans    &trans       &kp MINUS  &kp EQUAL  &kp LBKT         &kp RBKT  &kp BSLH  &kp GRAVE
-&kp LSHFT  &trans    &trans  &trans    &trans    &trans       &kp UNDER  &kp PLUS   &kp LBRC         &kp RBRC  &kp PIPE  &kp TILDE
-                             &kp LGUI  &trans    &kp SPACE    &kp RET    &trans     &kp RALT
+&base_layer  &kp GRAVE        &kp LESS_THAN  &kp GREATER_THAN  &kp DLLR        &kp PIPE         &kp CARET    &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp BACKSLASH  &kp QUESTION   &kp DOUBLE_QUOTES
+&kp LCTRL    &kp EXCLAMATION  &kp ASTRK      &kp SLASH         &kp EQUAL       &kp AMPERSAND    &kp HASH     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp COLON      &kp SEMICOLON  &kp SQT
+&kp LSHFT    &kp TILDE        &kp PLUS       &kp MINUS         &kp UNDERSCORE  &kp PERCENT      &kp AT_SIGN  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp PERIOD     &kp COMMA      &triple_quote
+                                             &layer_1          &layer_3        &kp SPACE        &kp RET      &kp BACKSPACE         &base_layer
+            >;
+        };
+
+        numpad_layer {
+            bindings = <
+&base_layer  &base_layer  &kp UP       &kp PAGE_UP    &kp HOME       &base_layer    &kp FSLH        &kp N7    &kp N8  &kp N9  &kp MINUS  &kp LEFT_PARENTHESIS
+&base_layer  &kp LEFT     &kp DOWN     &kp RIGHT      &kp PAGE_DOWN  &kp PAGE_UP    &kp ASTERISK    &kp N4    &kp N5  &kp N6  &kp PLUS   &kp COLON
+&base_layer  &base_layer  &base_layer  &kp PAGE_DOWN  &kp END        &base_layer    &kp KP_NUMLOCK  &kp N1    &kp N2  &kp N3  &kp DOT    &kp RIGHT_PARENTHESIS
+                                       &layer_2       &layer_4       &kp SPACE      &kp ENTER       &kp BSPC  &kp N0
+            >;
+        };
+
+        function_layer {
+            bindings = <
+&trans  &trans  &trans  &trans    &trans       &trans                  &trans                &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans    &trans       &kp K_PREVIOUS          &kp K_NEXT            &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans    &trans       &kp C_BRIGHTNESS_DEC    &kp C_BRIGHTNESS_INC  &trans  &trans  &trans  &trans  &trans
+                        &layer_3  &base_layer  &kp C_VOLUME_DOWN       &kp C_VOLUME_UP       &trans  &trans
             >;
         };
     };
